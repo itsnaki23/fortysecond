@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you, Love!</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Happy 42nd Monthsary, Love!</h1>
+  <p>Every star is a month spent with you.</p>
+  <div id="sky" aria-hidden="true"></div>
+  <p id="count" aria-live="polite">Are you ready?</p>
+  <button id="go">Let's fill our sky together</button>
+
+  <section id="letter">
+    <h2>You are my favorite everyday.</h2>
+    <p>Since June 27, 2023, you've been part of my life for <b id="days"></b> days. Not every day is easy, but there has never been a day I regretted choosing you.</p>
+    <figure><img src="foto1.jpg" alt="Our first photo"><figcaption>Your smile is my rest.</figcaption></figure>
+    <p>When I'm tired, you're who I think of. When I'm happy, you're the first person I want to tell.</p>
+    <figure><img src="foto2.jpg" alt="Our second photo"><figcaption>Anywhere, as long as I'm beside you.</figcaption></figure>
+    <figure><img src="foto3.jpg" alt="Our third photo"><figcaption>On the next page, it's still us.</figcaption></figure>
+    <h2>If I had to choose all over again, it would still be you. Always and forever, it will be you.</h2>
+    <p>I love you, now and in the months to come.</p>
+  </section>
+</main>
+
+<script>
+const now=new Date();
+const m=(now.getFullYear()-2023)*12+now.getMonth()-5-(now.getDate()<27?1:0);
+document.getElementById('days').textContent=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2023,5,27))/864e5);
+const sky=document.getElementById('sky'),stars=[];
+for(let i=0;i<m;i++){const d=document.createElement('i');d.className='s';d.style.left=(5+(i*61.8)%90)+'%';d.style.top=(5+(i*37.3)%90)+'%';sky.appendChild(d);stars.push(d)}
+
+// heart fireworks
+const fx=document.createElement('div');
+fx.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1';
+document.body.appendChild(fx);
+const colors=['#ff5c8a','#ffcf6e','#ff8fab','#c77dff','#ff4d6d'];
+
+function firework(){
+  if(document.hidden)return;
+  const x=Math.random()*innerWidth, y=Math.random()*innerHeight*.8;
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  const size=80+Math.random()*80;
+
+  for(let i=0;i<24;i++){
+    const t=i/24*2*Math.PI;
+    const dx=Math.sin(t)**3*size;
+    const dy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16*size;
+    const h=document.createElement('span');
+    h.textContent='♥';
+    h.style.cssText=`position:absolute;left:${x}px;top:${y}px;color:${color};font-size:18px;text-shadow:0 0 10px ${color}`;
+    fx.appendChild(h);
+    h.animate([
+      {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+      {transform:`translate(${dx}px,${dy}px) scale(1.2)`,opacity:1,offset:.6},
+      {transform:`translate(${dx}px,${dy+50}px) scale(.6)`,opacity:0}
+    ],{duration:1800,easing:'ease-out',fill:'forwards'}).onfinish=()=>h.remove();
+  }
+}
+
+document.getElementById('go').onclick=e=>{
+  e.target.hidden=true;
+  stars.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');document.getElementById('count').textContent=(i+1)+(i?' months':' month')},i*90));
+  setTimeout(()=>{
+    stars.forEach((s,i)=>{const t=i/m*2*Math.PI;s.style.left=50+2.7*16*Math.sin(t)**3+'%';s.style.top=46-2.7*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))+'%'});
+    document.getElementById('count').textContent=m+' months, one heart';
+    document.getElementById('letter').className='show';
+    // magsugod ang fireworks inig kaporma sa heart
+    setTimeout(()=>{firework();setInterval(firework,700)},1700);
+  },m*90+600);
+};
+</script>
+</body>
+</html>
